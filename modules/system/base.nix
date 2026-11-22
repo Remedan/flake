@@ -274,11 +274,7 @@ in
     security.polkit.enable = true;
 
     # Gaming
-    programs.steam = {
-      enable = true;
-      # This fixes Steam having a weird cursor
-      extraPackages = [ pkgs.kdePackages.breeze ];
-    };
+    programs.steam.enable = true;
     programs.gamemode.enable = true;
 
     # Local LLMs

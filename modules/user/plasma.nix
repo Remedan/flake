@@ -85,6 +85,12 @@ in
       ]
       ++ lib.optional config.userModules.claude.code.enable plasma-claude-usage;
 
+    # Sandboxed programs (Steam runtime, Bottles/umu) can't see the system icon
+    # dirs but do see the home directory, so expose the cursor theme there.
+    # This fixes Wine programs having the default X cursor.
+    xdg.dataFile."icons/breeze_cursors".source =
+      "${pkgs.kdePackages.breeze}/share/icons/breeze_cursors";
+
     # Map mouse forward/back buttons to switch desktops via solaar
     xdg.configFile."solaar/rules.yaml".text = ''
       %YAML 1.3
