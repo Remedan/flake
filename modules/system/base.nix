@@ -228,6 +228,7 @@ in
         "trezor-suite"
         "vscode-extension-anthropic-claude-code"
         "winbox"
+        "wowup-cf"
       ];
 
     # Flatpak
