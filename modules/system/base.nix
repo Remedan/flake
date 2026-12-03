@@ -32,7 +32,7 @@ in
     # However, I do update it when a new NixOS version releases,
     # after scanning the release notes for breaking changes.
     # https://nixos.org/manual/nixos/stable/release-notes
-    system.stateVersion = "26.05";
+    system.stateVersion = "26.11";
 
     # Install common non-free firmware
     hardware.enableRedistributableFirmware = true;
@@ -214,6 +214,7 @@ in
         "cuda_crt"
         "cuda_cudart"
         "cuda_nvcc"
+        "cuda_nvml_dev"
         "cuda_nvrtc"
         "libcublas"
         "libnvvm"
