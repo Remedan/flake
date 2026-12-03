@@ -29,8 +29,17 @@
       # Overlay for packages that are broken in unstable
       stablePkgs =
         final: prev:
-        inputs.nixpkgs.lib.getAttrs [
-        ] inputs.nixpkgs-stable.legacyPackages.${system};
+        inputs.nixpkgs.lib.getAttrs
+          [
+            "discord"  # Fixed in 596428
+          ]
+          # Imported with the host's config so that allowUnfreePredicate applies
+          (
+            import inputs.nixpkgs-stable {
+              inherit (prev.stdenv.hostPlatform) system;
+              inherit (prev) config;
+            }
+          );
       overlays = [
         inputs.nix-vscode-extensions.overlays.default
         inputs.claude-desktop.overlays.default
