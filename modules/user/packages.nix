@@ -160,7 +160,6 @@ in
       prismlauncher
       scummvm
       uzdoom
-      wowup-cf
     ];
   };
 }
