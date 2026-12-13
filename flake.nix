@@ -31,7 +31,7 @@
         final: prev:
         inputs.nixpkgs.lib.getAttrs
           [
-            "discord"  # Fixed in 596428
+            "discord" # Fixed in 596428
           ]
           # Imported with the host's config so that allowUnfreePredicate applies
           (
@@ -62,8 +62,13 @@
             { nixpkgs.overlays = overlays; }
             ./hosts/${name}/system.nix
             inputs.home-manager.nixosModules.home-manager
+            (
+              { config, ... }:
+              {
+                home-manager.users.${config.systemModules.base.userName} = import ./hosts/${name}/user.nix;
+              }
+            )
             {
-              home-manager.users.remedan = import ./hosts/${name}/user.nix;
               home-manager.sharedModules =
                 import ./modules/user
                 ++ [
@@ -86,6 +91,10 @@
           name = "weatherwax";
           extraHomeModules = [ (import ./secrets/weatherwax.nix) ];
         };
+        atuin = mkNixosSystem {
+          name = "atuin";
+          extraSystemModules = [ inputs.nixos-hardware.nixosModules.lenovo-thinkpad-x13-intel ];
+        };
         rincewind = mkNixosSystem {
           name = "rincewind";
           extraSystemModules = [ inputs.nixos-hardware.nixosModules.lenovo-thinkpad-x1-yoga ];
@@ -93,19 +102,6 @@
         # Build the testing VM with:
         #   nixos-rebuild build-vm --flake .#nixos
         nixos = mkNixosSystem { name = "nixos"; };
-      };
-
-      # Atuin is a Fedora-based system (standalone Home Manager)
-      homeConfigurations."vojta@atuin" = inputs.home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        modules = [
-          (import ./hosts/atuin/user.nix)
-          (import ./secrets/common.nix)
-          (import ./secrets/atuin.nix)
-          inputs.nix-flatpak.homeManagerModules.nix-flatpak
-          inputs.plasma-manager.homeModules.plasma-manager
-        ]
-        ++ import ./modules/user;
       };
     };
 }

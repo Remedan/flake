@@ -34,11 +34,8 @@ REPO=$([ -d ~/flake ] && echo ~/flake || echo ~/.config/home-manager)          #
 To change config: edit the source `.el` files in the repo, then rebuild. The
 rebuild command depends on the host:
 ```bash
-# NixOS hosts (weatherwax, rincewind) — home-manager runs as a NixOS module:
+# All hosts are NixOS — home-manager runs as a NixOS module:
 sudo nixos-rebuild switch --flake ~/flake      # or: nh os switch ~/flake
-
-# atuin (Fedora, standalone home-manager):
-home-manager switch --flake ~/flake            # or: nh home switch ~/flake
 ```
 Substitute `~/.config/home-manager` for `~/flake` if that's where the checkout is.
 New files must be `git add`-ed first — the flake ignores untracked files. After the
