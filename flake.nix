@@ -31,7 +31,6 @@
         final: prev:
         inputs.nixpkgs.lib.getAttrs
           [
-            "discord" # Fixed in 596428
           ]
           # Imported with the host's config so that allowUnfreePredicate applies
           (
