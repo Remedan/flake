@@ -35,6 +35,17 @@ in
         persistencedSha256 = "sha256-RzeR6Ldct6MUxjnXRyThdh5Y3jjMehTVg85MtwuWNX4=";
       };
     };
+    # Let libvirt VMs use the GPU for OpenGL (Spice GL / virgl).
+    virtualisation.libvirtd.qemu.verbatimConfig = ''
+      namespaces = []
+      cgroup_device_acl = [
+        "/dev/null", "/dev/full", "/dev/zero",
+        "/dev/random", "/dev/urandom",
+        "/dev/ptmx", "/dev/kvm", "/dev/userfaultfd",
+        "/dev/nvidiactl", "/dev/nvidia0", "/dev/nvidia-modeset",
+        "/dev/nvidia-uvm", "/dev/nvidia-uvm-tools"
+      ]
+    '';
     # Enable cuda for packages that benefit from it
     services.ollama.package = pkgs.ollama-cuda;
     # nixpkgs.overlays = [
