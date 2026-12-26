@@ -106,6 +106,7 @@ in
       chromium
       datovka
       deluge
+      fastmail-desktop
       filezilla
       samba
       thunderbird

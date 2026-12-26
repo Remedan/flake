@@ -201,9 +201,6 @@ in
         "1password-cli"
         "canon-cups-ufr2"
         "cnijfilter2"
-        "discord"
-        "discord-unwrapped"
-        "lsfg-vk" # Bottles dependency
         "steam"
         "steam-unwrapped"
         "uhk-agent"
@@ -223,13 +220,16 @@ in
         # Home Manager packages (useGlobalPkgs = true)
         "claude-code"
         "claude-desktop"
+        "discord"
+        "discord-unwrapped"
+        "fastmail-desktop"
         "jetbrains-toolbox"
+        "lsfg-vk" # Bottles dependency
         "spotify"
         "terraform"
         "trezor-suite"
         "vscode-extension-anthropic-claude-code"
         "winbox"
-        "wowup-cf"
       ];
 
     # Flatpak
