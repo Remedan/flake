@@ -19,6 +19,7 @@ in
       gnupg
       htop
       killall
+      parted
       pciutils
       ripgrep
       rlwrap
