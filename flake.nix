@@ -31,9 +31,6 @@
         final: prev:
         inputs.nixpkgs.lib.getAttrs
           [
-            "deluge"
-            "prusa-slicer"
-            "solaar"
             "trezorctl"
           ]
           # Imported with the host's config so that allowUnfreePredicate applies
