@@ -76,7 +76,9 @@
 ;; You can also try 'gd' (or 'C-c c d') to jump to their definition and see how
 ;; they are implemented.
 
-(setq-default show-trailing-whitespace t)
+;; Highlight trailing whitespace
+(setq-hook! '(prog-mode-hook text-mode-hook conf-mode-hook)
+  show-trailing-whitespace t)
 
 ;; Make new frames larger by default (width/height in character cells).
 (add-to-list 'default-frame-alist '(width . 150))
